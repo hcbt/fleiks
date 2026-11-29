@@ -14,16 +14,16 @@
 # where <version> uses underscores. The zip wraps a product-archive pkg whose
 # payload is the contents of /Applications/rekordbox 7; only the .app is kept.
 let
-  version = "7.2.19";
-  build = "20260914095016";
+  version = "7.2.20";
+  build = "20261119142403";
 in
 stdenvNoCC.mkDerivation {
   pname = "rekordbox";
   inherit version;
 
   src = fetchurl {
-    url = "https://cdn.rekordbox.com/files/${build}/Install_rekordbox_7_2_19.pkg_.zip";
-    hash = "sha256-F9m/Ucdd9vBr5z8DnHrNlby7JwDBD/Oc82ADT+yKLgM=";
+    url = "https://cdn.rekordbox.com/files/${build}/Install_rekordbox_7_2_20.pkg_.zip";
+    hash = "sha256-/u890kZz+RPt1RNVNaYM/UgaRKvx6bWfY7hyWLh3z7M=";
   };
 
   nativeBuildInputs = [

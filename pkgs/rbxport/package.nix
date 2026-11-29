@@ -10,7 +10,7 @@
 #   https://download.rbxport.com/rbxport-${version}-darwin-aarch64.dmg
 #   https://download.rbxport.com/rbxport-${version}-darwin-x86_64.dmg
 let
-  version = "1.10.0";
+  version = "1.11.0";
   isArm = stdenvNoCC.hostPlatform.isAarch64;
 in
 stdenvNoCC.mkDerivation {
@@ -23,9 +23,9 @@ stdenvNoCC.mkDerivation {
     }.dmg";
     hash =
       if isArm then
-        "sha256-a2IcX+tV2Ln8MZ+UXukuWZC8z1NynQKenXebYRzVC7s="
+        "sha256-e8S5uXS1YIwwEFT2ONWiu8q4a2eDcwEabkOvUdhPuHM="
       else
-        "sha256-rHhVdCEnWxpBjYslkp2sLqkIGHGndObbYk5Xu0U5iiw=";
+        "sha256-zuzdQ3MnkYS/mRtRNX7sjzDWav6wSUVvWpjuU6MRjKQ=";
   };
 
   nativeBuildInputs = [

@@ -18,8 +18,8 @@
 # (building it needs a Wine tree and Dobby). srcRev is the latest commit
 # after that tag.
 let
-  version = "1.2.1";
-  srcRev = "b2f49e46ee874013b2818c32405e713f6fbfb68e";
+  version = "1.2.8";
+  srcRev = "2f9cad4da992abaa67641200e5098d37c9e79bb9";
   sparkleRev = "eef1a539a373c1f1a320624b1130fc5de7b2e100";
 in
 stdenv.mkDerivation {
@@ -30,14 +30,14 @@ stdenv.mkDerivation {
     owner = "NotProtonNot";
     repo = "NotProton";
     rev = srcRev;
-    hash = "sha256-qeAjgAVCCNU8MKUJPbi3XlWd+hU/Q+cStt4tYnBL2G4=";
+    hash = "sha256-ES++IEx4xLY9s5dZHJAuOMw89ZY0NB/1+D4zD0QFqjo=";
   };
 
   patches = [ ./apple-sdk-26.patch ];
 
   payload = fetchurl {
     url = "https://github.com/NotProtonNot/NotProton/releases/download/v${version}/NotProton.zip";
-    hash = "sha256-QroXc3GbX3PAAY4k33Q9Et4iLgyPcRXtgVp/xq4wjfE=";
+    hash = "sha256-/vD5jeezFhqtRENt+xJxg1fiV4wq+gEAji6uP99jfT4=";
   };
 
   sparkle = fetchFromGitHub {

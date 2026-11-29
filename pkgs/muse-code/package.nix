@@ -8,23 +8,23 @@
 let
   # Bump: GET https://api.meta.ai/muse-code/channels/muse-stable
   # then GET that manifest_url and copy artifacts.<platform>.checksum.
-  version = "1.4.13-R6996.1";
+  version = "1.4.25-R9361.1";
   sources = {
     aarch64-darwin = {
       file = "muse-aarch64-macos";
-      hash = "sha256-n9QK6cbfuEfj71i2FAXABNDrvxnOsCl76Wb3ULO4SqA=";
+      hash = "sha256-2PruyLOiUHEl2X8aea4YeB0lTozTdvJlMVh/tuBDwn0=";
     };
     x86_64-darwin = {
       file = "muse-x86-macos";
-      hash = "sha256-WKngBqqwKTTz0g9INUmZu63GYf9/vjqoP9DcSL7VIP0=";
+      hash = "sha256-+wLiSxSVjq2SMlVQ9N/vkUu0xJa2xQRYjpDB5W+xZrA=";
     };
     aarch64-linux = {
       file = "muse-aarch64-linux";
-      hash = "sha256-x/J4tfEoYvVyHHNDOXYlaqKoq9QzoS2g5ITTCwjAJP8=";
+      hash = "sha256-j+CJEV7xN4efykaYbVXt8Y1dOrnP22RBxn6dGAe0EIo=";
     };
     x86_64-linux = {
       file = "muse-x86-linux";
-      hash = "sha256-Uel/jeCqF1CA5ldsvAVVEKld/g7e3xdcf2s0/I479SQ=";
+      hash = "sha256-wbco+5cyUDxeGGnjrS8sm9tbJjj7TPOY1uLEaqbY+Uo=";
     };
   };
 

@@ -1,7 +1,8 @@
 diff --git a/src/tools/steam-bridge-generator/generate.py b/src/tools/steam-bridge-generator/generate.py
 --- a/src/tools/steam-bridge-generator/generate.py
 +++ b/src/tools/steam-bridge-generator/generate.py
-@@ -611,8 +611,17 @@
+@@ -633,12 +633,21 @@
+     target = "i686-pc-windows-msvc" if bits == 32 else "x86_64-pc-windows-msvc"
      args = ["-x", "c++", "-std=c++14", "-D_WIN32", "-DAPI_GEN", "-fms-extensions",
              "-Wno-ignored-attributes", "-Wno-nonportable-include-path", "-target", target, "-I", sdk_dir]
 +    # Keep the MSVC target ABI, but use MinGW's C headers on non-Windows build hosts.
@@ -10,6 +11,9 @@ diff --git a/src/tools/steam-bridge-generator/generate.py b/src/tools/steam-brid
      src = '#include "steam_api.h"\n#include "steam_gameserver.h"\n'
 +    src = '#include <_mingw.h>\n#undef __MINGW_NOTHROW\n' + \
 +          '#define __MINGW_NOTHROW __attribute__((__nothrow__))\n' + src
+     # steam_api.h doesn't include it, but older steam_api versions fail SteamAPI_Init without it (Crysis 2).
+     if os.path.exists(os.path.join(sdk_dir, "isteamappticket.h")):
+         src += '#include "isteamappticket.h"\n'
 -    return cx.Index.create().parse("s.cpp", args=args, unsaved_files=[("s.cpp", src)],
 -                                   options=cx.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
 +    tu = cx.Index.create().parse("s.cpp", args=args, unsaved_files=[("s.cpp", src)],

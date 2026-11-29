@@ -11,7 +11,7 @@
 #   https://reckless-finch.spotifycdn.com/external/Xirp-${version}-arm64-external.dmg
 #   https://reckless-finch.spotifycdn.com/external/Xirp-${version}-x64-external.dmg
 let
-  version = "0.60.0";
+  version = "0.68.0";
   isArm = stdenvNoCC.hostPlatform.isAarch64;
 in
 stdenvNoCC.mkDerivation {
@@ -24,9 +24,9 @@ stdenvNoCC.mkDerivation {
     }-external.dmg";
     hash =
       if isArm then
-        "sha256-oohzibzGNxEqIOrLnMsfION/xVri8603rEN+7e6euDo="
+        "sha256-cUCmMU1M9/ofUy+hx36uyamUVgIuirtrUyRRH2VN2m0="
       else
-        "sha256-fV1QqP4EBWszPCrmFE74Ha+xntGMa774DbHqjuH1iCI=";
+        "sha256-VN1+JjfxjZty26d5Nh4IX83YP71kk19L2L5TWpujhpQ=";
   };
 
   nativeBuildInputs = [

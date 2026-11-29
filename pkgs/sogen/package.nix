@@ -10,11 +10,12 @@
   sdl3,
   pkgsCross,
   replaceVars,
+  apple-sdk_15,
 }:
 let
   emulationRoot = fetchzip {
     url = "https://sogen.dev/root.zip";
-    hash = "sha256-0na5TQzkLw69FhDpyhTm7Rqz8cvRavSefH7VwjN8gXg=";
+    hash = "sha256-S7CqSovHuPVFx49l/JqRLqedX/8abWWEVR1iMM8wPvI=";
   };
   steamworks = fetchFromGitHub {
     owner = "ValveSoftware";
@@ -25,14 +26,14 @@ let
 in
 stdenv.mkDerivation {
   pname = "sogen";
-  version = "0-unstable-2026-10-25";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "momo5502";
     repo = "sogen";
-    rev = "258c531549fd7513c5698b2bbf4fb1fc2a080fea";
+    rev = "3692eee6cb3ba3a955a5fc09da460c7c7321f336";
     fetchSubmodules = true;
-    hash = "sha256-NaT0pGfwiKI2APxECFcN5wLoqa8q5Di+FSIz3YOGIUI=";
+    hash = "sha256-P/LxsTSsuG0ZmQ7atAK9z8bLYoRaw2kGQN/GAvQkERU=";
   };
 
   # FEX requires its git hash even when building an exported source tree.
@@ -40,8 +41,6 @@ stdenv.mkDerivation {
   patches = [
     ./install.patch
     ./fex-version.patch
-    ./ntdeletekey.patch
-    ./ntdeletekey-registration.patch
     (replaceVars ./root-path.patch { sogenRoot = emulationRoot; })
     (replaceVars ./steam-headers.patch {
       mingwHeaders = pkgsCross.mingwW64.windows.mingw_w64_headers;
@@ -53,7 +52,15 @@ stdenv.mkDerivation {
     (python3.withPackages (ps: [ ps.clang ]))
     pkg-config
   ];
-  buildInputs = [ sdl3 ];
+  buildInputs = [
+    sdl3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # The HVF backend reads HV_SYS_REG_ACTLR_EL1, which the default 14.4 SDK
+    # does not declare. The sdk hook exports DEVELOPER_DIR for the newest SDK
+    # in the inputs, so the compiler picks these headers over the wrapper's.
+    apple-sdk_15
+  ];
   # HVF ad-hoc signs with codesign, which lives in /usr/bin and is not on PATH.
   # Restore PATH afterwards so fixup keeps nix's find and cut.
   preBuild = ''
