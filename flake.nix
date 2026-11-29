@@ -40,6 +40,7 @@
             cdj3k-emu
             muse-code
             notproton
+            oh-my-pi
             rekordbox
             rbxport
             sogen

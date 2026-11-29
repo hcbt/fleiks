@@ -11,6 +11,7 @@ nix run github:hcbt/fleiks#buzz
 nix run github:hcbt/fleiks#cdj3k-emu -- --help
 nix run github:hcbt/fleiks#muse-code -- --version
 nix run github:hcbt/fleiks#notproton
+nix run github:hcbt/fleiks#oh-my-pi -- --version
 nix run github:hcbt/fleiks#rekordbox
 nix run github:hcbt/fleiks#rbxport
 nix run github:hcbt/fleiks#sogen -- --help
@@ -29,6 +30,7 @@ nix run github:hcbt/fleiks#xirp
 | `cdj3k-emu` | `cdj3k-emu`      | Pioneer CDJ-3000/3000X/1500X emulator: stock firmware in QEMU with emulated controls, USB and Pro DJ Link. MIT/Apache-2.0. Universal notarized dmg; needs your own firmware `.UPD` and key. The built-in updater cannot replace a Nix store bundle: update through Nix. Run it through `cdj3k-emu`/`nix run`: upstream reopens its kernel copy for writing, and a store bundle is 0444, so the wrapper stages a writable copy of `Resources` in `~/Library/Caches/cdj3k-emu` and sets `CDJ3K_RESOURCES`. Darwin only. |
 | `muse-code` | `muse`           | Meta Muse Code CLI. Unfree native binary.  |
 | `notproton` | `notproton`      | Steam Play for macOS Steam via CrossOver. Built from upstream source; `apple-sdk-26.patch` builds it against nixpkgs' macOS 26 SDK. GPL-3.0-only. Darwin arm64 only. |
+| `oh-my-pi`  | `omp`            | OMP coding agent. MIT. Notarized upstream macOS binary; the source build needs bun2nix and a pinned Rust toolchain. Darwin only. |
 | `rekordbox` | `rekordbox`      | Pioneer DJ rekordbox. Unfree. Official pkg payload; only the .app is kept, so the bundle's updater cannot replace it. Darwin only. |
 | `rbxport`   | `rbxport`        | Rekordbox-compatible DJ library manager with USB export and PRO DJ LINK. GPL-2.0-or-later. Official notarized dmg. The built-in updater cannot replace a Nix store bundle: turn off Download updates in Preferences and update through Nix. Darwin only. |
 | `sogen`     | `analyzer`       | Windows and Linux userspace emulator with GDB support. GPL-2.0-only. |
@@ -104,12 +106,13 @@ Apply the overlay so the packages show up on `pkgs`. Unfree packages need
   environment.systemPackages = [
     pkgs.muse-code
     pkgs.notproton
+    pkgs.oh-my-pi
     pkgs.rbxport
     pkgs.steam
     pkgs.vibe-desktop
     pkgs.xirp
   ];
-  # home.packages = [ pkgs.muse-code pkgs.notproton pkgs.rbxport pkgs.steam pkgs.vibe-desktop pkgs.xirp ];
+  # home.packages = [ pkgs.muse-code pkgs.notproton pkgs.oh-my-pi pkgs.rbxport pkgs.steam pkgs.vibe-desktop pkgs.xirp ];
 }
 ```
 
@@ -117,7 +120,7 @@ Without an overlay, take the flake package directly:
 
 ```nix
 inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.muse-code
-# or .notproton / .rbxport / .steam / .vibe-desktop / .xirp
+# or .notproton / .oh-my-pi / .rbxport / .steam / .vibe-desktop / .xirp
 ```
 
 ## devenv
@@ -151,6 +154,7 @@ inputs:
   packages = [
     pkgs.muse-code
     pkgs.notproton
+    pkgs.oh-my-pi
     pkgs.rbxport
     pkgs.steam
     pkgs.vibe-desktop
@@ -166,6 +170,7 @@ Without the yaml overlay, pull the package from the flake output:
   packages = [
     inputs.fleiks.packages.${pkgs.stdenv.system}.muse-code
     inputs.fleiks.packages.${pkgs.stdenv.system}.notproton
+    inputs.fleiks.packages.${pkgs.stdenv.system}.oh-my-pi
     inputs.fleiks.packages.${pkgs.stdenv.system}.steam
     inputs.fleiks.packages.${pkgs.stdenv.system}.vibe-desktop
     inputs.fleiks.packages.${pkgs.stdenv.system}.xirp
