@@ -1,21 +1,16 @@
 # fleiks
 
 Nix packages that are not in nixpkgs, or not the build we want. One directory per
-package under `pkgs/`. The flake exports `overlays.default`,
-`packages.<system>.<name>`, and `apps.aarch64-darwin.mflux-generate-qwen-21`.
+package under `pkgs/`. The flake exports `overlays.default` and
+`packages.<system>.<name>`.
 
 ```
 nix run github:hcbt/fleiks#airjack -- --help
 nix run github:hcbt/fleiks#airsnare -- --help
 nix run github:hcbt/fleiks#buzz
 nix run github:hcbt/fleiks#cdj3k-emu -- --help
-nix run github:hcbt/fleiks#kugelblitz
-nix run github:hcbt/fleiks#liqoctl -- version --client
-nix run github:hcbt/fleiks#mflux -- --help
-nix run github:hcbt/fleiks#mflux-generate-qwen-21 -- --help
 nix run github:hcbt/fleiks#muse-code -- --version
 nix run github:hcbt/fleiks#notproton
-nix run github:hcbt/fleiks#opencodex -- --version
 nix run github:hcbt/fleiks#rekordbox
 nix run github:hcbt/fleiks#rbxport
 nix run github:hcbt/fleiks#sogen -- --help
@@ -32,12 +27,8 @@ nix run github:hcbt/fleiks#xirp
 | `airsnare`  | `airsnare`       | WPA handshake capture backend with deauthentication. MIT. Darwin only. |
 | `buzz`      | `buzz`           | Offline audio transcription with Whisper. MIT. Upstream macOS dmg (APFS, unpacked with 7zz); source build needs Python packages missing from nixpkgs. Darwin only. |
 | `cdj3k-emu` | `cdj3k-emu`      | Pioneer CDJ-3000/3000X/1500X emulator: stock firmware in QEMU with emulated controls, USB and Pro DJ Link. MIT/Apache-2.0. Universal notarized dmg; needs your own firmware `.UPD` and key. The built-in updater cannot replace a Nix store bundle: update through Nix. Run it through `cdj3k-emu`/`nix run`: upstream reopens its kernel copy for writing, and a store bundle is 0444, so the wrapper stages a writable copy of `Resources` in `~/Library/Caches/cdj3k-emu` and sets `CDJ3K_RESOURCES`. Darwin only. |
-| `kugelblitz` | `kugelblitz`    | 3D globe and atlas for macOS with open geodata on real terrain. Unfree. Apple silicon only. |
-| `liqoctl`   | `liqoctl`        | Liqo CLI for multi-cluster Kubernetes. Apache-2.0. |
-| `mflux`     | `mflux-generate` | MLX image models. MIT. Apple Silicon only. Newer than nixpkgs 0.15.4. |
 | `muse-code` | `muse`           | Meta Muse Code CLI. Unfree native binary.  |
 | `notproton` | `notproton`      | Steam Play for macOS Steam via CrossOver. Built from upstream source; `apple-sdk-26.patch` builds it against nixpkgs' macOS 26 SDK. GPL-3.0-only. Darwin arm64 only. |
-| `opencodex` | `ocx`            | Provider proxy for Codex / Claude Code. MIT. Also installs `opencodex`. |
 | `rekordbox` | `rekordbox`      | Pioneer DJ rekordbox. Unfree. Official pkg payload; only the .app is kept, so the bundle's updater cannot replace it. Darwin only. |
 | `rbxport`   | `rbxport`        | Rekordbox-compatible DJ library manager with USB export and PRO DJ LINK. GPL-2.0-or-later. Official notarized dmg. The built-in updater cannot replace a Nix store bundle: turn off Download updates in Preferences and update through Nix. Darwin only. |
 | `sogen`     | `analyzer`       | Windows and Linux userspace emulator with GDB support. GPL-2.0-only. |
@@ -111,25 +102,22 @@ Apply the overlay so the packages show up on `pkgs`. Unfree packages need
   };
 
   environment.systemPackages = [
-    pkgs.liqoctl
-    pkgs.mflux
     pkgs.muse-code
     pkgs.notproton
-    pkgs.opencodex
     pkgs.rbxport
     pkgs.steam
     pkgs.vibe-desktop
     pkgs.xirp
   ];
-  # home.packages = [ pkgs.liqoctl pkgs.mflux pkgs.muse-code pkgs.notproton pkgs.opencodex pkgs.rbxport pkgs.steam pkgs.vibe-desktop pkgs.xirp ];
+  # home.packages = [ pkgs.muse-code pkgs.notproton pkgs.rbxport pkgs.steam pkgs.vibe-desktop pkgs.xirp ];
 }
 ```
 
 Without an overlay, take the flake package directly:
 
 ```nix
-inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.liqoctl
-# or .mflux / .muse-code / .notproton / .opencodex / .rbxport / .steam / .vibe-desktop / .xirp
+inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.muse-code
+# or .notproton / .rbxport / .steam / .vibe-desktop / .xirp
 ```
 
 ## devenv
@@ -161,11 +149,8 @@ inputs:
 { pkgs, ... }:
 {
   packages = [
-    pkgs.liqoctl
-    pkgs.mflux
     pkgs.muse-code
     pkgs.notproton
-    pkgs.opencodex
     pkgs.rbxport
     pkgs.steam
     pkgs.vibe-desktop
@@ -179,11 +164,8 @@ Without the yaml overlay, pull the package from the flake output:
 { pkgs, inputs, ... }:
 {
   packages = [
-    inputs.fleiks.packages.${pkgs.stdenv.system}.liqoctl
-    inputs.fleiks.packages.${pkgs.stdenv.system}.mflux
     inputs.fleiks.packages.${pkgs.stdenv.system}.muse-code
     inputs.fleiks.packages.${pkgs.stdenv.system}.notproton
-    inputs.fleiks.packages.${pkgs.stdenv.system}.opencodex
     inputs.fleiks.packages.${pkgs.stdenv.system}.steam
     inputs.fleiks.packages.${pkgs.stdenv.system}.vibe-desktop
     inputs.fleiks.packages.${pkgs.stdenv.system}.xirp
