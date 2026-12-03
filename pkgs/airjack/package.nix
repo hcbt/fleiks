@@ -36,7 +36,9 @@ let
 
       inherit (pyobjc-core) version src;
 
-      patches = pyobjc-core.patches or [ ];
+      # The framework packages apply the same PATH patch as the nixpkgs
+      # pyobjc-framework-Cocoa expression.
+      patches = pyobjc-framework-Cocoa.patches or [ ];
       sourceRoot = "${pyobjc-core.src.name}/pyobjc-framework-${name}";
 
       build-system = [ setuptools ];
@@ -46,15 +48,6 @@ let
       nativeBuildInputs = [
         darwin.DarwinTools # sw_vers
       ];
-
-      # See the pyobjc-framework-Cocoa expression in nixpkgs.
-      postPatch = ''
-        substituteInPlace pyobjc_setup.py \
-          --replace-fail "-buildversion" "-buildVersion" \
-          --replace-fail "-productversion" "-productVersion" \
-          --replace-fail "/usr/bin/sw_vers" "sw_vers" \
-          --replace-fail "/usr/bin/xcrun" "xcrun"
-      '';
 
       dependencies = [
         pyobjc-core

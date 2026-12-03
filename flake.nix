@@ -10,7 +10,6 @@
       systems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
       forAllSystems = lib.genAttrs systems;
@@ -39,7 +38,6 @@
             buzz
             cdj3k-emu
             muse-code
-            notproton
             oh-my-pi
             rekordbox
             rbxport

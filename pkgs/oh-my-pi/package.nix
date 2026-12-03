@@ -14,7 +14,7 @@
 # and convert it to SRI with
 #   nix hash convert --hash-algo sha256 --from base16 --to sri <hex>
 let
-  version = "19.3.0";
+  version = "19.4.1";
 in
 stdenvNoCC.mkDerivation {
   pname = "oh-my-pi";
@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-darwin-arm64";
-    hash = "sha256-QnLr+1AZiZnF3ON4n0MdaA175Tyngqvj0I2o4YY2bYM=";
+    hash = "sha256-yFOZeNPn2CiJJSsXDxYFsq0QAzFWkKjDVo0TN5WKFBM=";
   };
 
   dontUnpack = true;

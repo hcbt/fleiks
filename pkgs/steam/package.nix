@@ -3,8 +3,8 @@
   undmg,
   makeWrapper,
   fetchurl,
+  unzip,
   stdenvNoCC,
-  notproton,
 }:
 
 # The macOS installer at https://store.steampowered.com/about/ is an
@@ -23,9 +23,16 @@
 # /Applications/Nix Apps instead of a writable /Applications copy. The
 # insert path is therefore pinned to that install location; launching
 # the store copy directly still works because the path resolves once
-# nix-darwin has installed the app. The dylib comes from the notproton
-# package, so bumping notproton rebuilds this package with the matching
-# dylib and NotProton never needs to update it in place.
+# nix-darwin has installed the app. The dylib is taken from the NotProton
+# release zip, so bumping notprotonVersion rebuilds this package with the
+# matching dylib and NotProton never needs to update it in place.
+let
+  notprotonVersion = "1.2.9";
+  notprotonPayload = fetchurl {
+    url = "https://github.com/NotProtonNot/NotProton/releases/download/v${notprotonVersion}/NotProton.zip";
+    hash = "sha256-aDfjgyfpBN1g722+sGr6jgxIIzyGMuCmA2XIiSgjemk=";
+  };
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "steam";
   version = "6.0";
@@ -38,6 +45,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     undmg
     makeWrapper
+    unzip
   ];
 
   sourceRoot = ".";
@@ -48,7 +56,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp -r Steam.app $out/Applications
 
     app=$out/Applications/Steam.app
-    payload=${notproton}/Applications/NotProton.app/Contents/Resources/NotProtonApp_NotProtonApp.bundle/payload
+    unzip -q ${notprotonPayload} -d notproton-payload
+    payload=notproton-payload/NotProton.app/Contents/Resources/NotProtonApp_NotProtonApp.bundle/Contents/Resources/payload
     install -m 755 $payload/notproton.dylib $app/Contents/MacOS/notproton.dylib
 
     plist=$app/Contents/Info.plist

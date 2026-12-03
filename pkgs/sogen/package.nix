@@ -26,14 +26,14 @@ let
 in
 stdenv.mkDerivation {
   pname = "sogen";
-  version = "0-unstable-2026-11-29";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "momo5502";
     repo = "sogen";
-    rev = "3692eee6cb3ba3a955a5fc09da460c7c7321f336";
+    rev = "ae2ad565c4a2ce5e974e59cb537f5cd7494880c6";
     fetchSubmodules = true;
-    hash = "sha256-P/LxsTSsuG0ZmQ7atAK9z8bLYoRaw2kGQN/GAvQkERU=";
+    hash = "sha256-R4kNH/rEqQGaDWLvo//h/j5pORxi1xdOBSC9e8JnUGc=";
   };
 
   # FEX requires its git hash even when building an exported source tree.

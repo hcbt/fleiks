@@ -14,7 +14,7 @@
 # The built-in updater points at https://chat.mistral.ai/api/desktop/updates
 # and cannot replace a Nix store bundle. Update through Nix.
 let
-  version = "1.6.0";
+  version = "1.7.0";
 in
 stdenvNoCC.mkDerivation {
   pname = "vibe-desktop";
@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${version}.dmg";
-    hash = "sha256-vqN0MpaF6G0vv/pr8XxWzjVY6HtfkZ1JSClwX/gxa3I=";
+    hash = "sha256-WMMBXTNHQ8d3glOV+OQyVjZBmH6rikHv50mGdxgCMBk=";
   };
 
   nativeBuildInputs = [
