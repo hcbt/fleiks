@@ -10,7 +10,7 @@
 # Not built from source: the release .app carries a patched QEMU built by
 # qemu/build.sh, a Linux 6.6 kernel plus out-of-tree modules built in Docker,
 # and a dylib graph staged beside the app so it runs without Homebrew.
-# Repackage the upstream universal dmg instead, like vibe-desktop.
+# Repackage the upstream universal dmg instead.
 # Bump: take version from https://github.com/nsaintot/cdj3k-emu/releases,
 # then prefetch
 #   https://github.com/nsaintot/cdj3k-emu/releases/download/v${version}/CDJ3K-Emulator-${version}-macos-universal.dmg
