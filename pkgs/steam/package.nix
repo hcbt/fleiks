@@ -33,7 +33,7 @@ let
     hash = "sha256-aDfjgyfpBN1g722+sGr6jgxIIzyGMuCmA2XIiSgjemk=";
   };
 in
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation {
   pname = "steam";
   version = "6.0";
 
@@ -82,4 +82,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mainProgram = "steam";
     platforms = lib.platforms.darwin;
   };
-})
+}

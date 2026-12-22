@@ -4,7 +4,7 @@ Nix packages that are not in nixpkgs, or not the build we want. One directory pe
 package under `pkgs/`. The flake exports `overlays.default` and
 `packages.<system>.<name>`.
 
-```
+```sh
 nix run github:hcbt/fleiks#airjack -- --help
 nix run github:hcbt/fleiks#airsnare -- --help
 nix run github:hcbt/fleiks#buzz
@@ -51,7 +51,7 @@ generated during the build. The optional Rust (Icicle) backend and Python bindin
 are disabled. Windows emulation requires a separate emulation root; see the
 [upstream setup guide](https://github.com/momo5502/sogen/wiki).
 
-```
+```sh
 nix run github:hcbt/fleiks#sogen -- -e /path/to/root /path/to/program.exe
 EMULATOR_LINUX=1 nix run github:hcbt/fleiks#sogen -- --root /path/to/root /path/to/program
 ```
