@@ -1,5 +1,7 @@
 # fleiks
 
+[![ci](https://github.com/hcbt/fleiks/actions/workflows/ci.yml/badge.svg)](https://github.com/hcbt/fleiks/actions/workflows/ci.yml)
+
 Nix packages that are not in nixpkgs, or not the build we want. One directory per
 package under `pkgs/`. The flake exports `overlays.default` and
 `packages.<system>.<name>`.
