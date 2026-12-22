@@ -9,7 +9,7 @@ A package defined by this overlay, with its own upstream version and hashes.
 _Avoid_: flake package, derivation, formula
 
 **Flake Lock**:
-The recorded pin of this overlay's flake inputs. Today that is only nixpkgs.
+The recorded pins of this overlay's flake inputs: nixpkgs and its development tools.
 _Avoid_: flake, lockfile, pin, flake.nix
 
 **Lock Bump**:

@@ -20,19 +20,19 @@ nix run github:hcbt/fleiks#xirp
 
 ## Packages
 
-| Attribute   | Program          | Notes                                      |
-| ----------- | ---------------- | ------------------------------------------ |
-| `airjack`   | `airjack`        | macOS Wi-Fi security testing: scan, capture WPA/WPA2 handshakes, crack with hashcat. MIT. Darwin only. Bundles AirSnare and hcxtools; zizzania remains an optional external backend. |
-| `airsnare`  | `airsnare`       | WPA handshake capture backend with deauthentication. MIT. Darwin only. |
-| `buzz`      | `buzz`           | Offline audio transcription with Whisper. MIT. Upstream macOS dmg (APFS, unpacked with 7zz); source build needs Python packages missing from nixpkgs. Darwin only. |
-| `cdj3k-emu` | `cdj3k-emu`      | Pioneer CDJ-3000/3000X/1500X emulator: stock firmware in QEMU with emulated controls, USB and Pro DJ Link. MIT/Apache-2.0. Universal notarized dmg; needs your own firmware `.UPD` and key. The built-in updater cannot replace a Nix store bundle: update through Nix. Run it through `cdj3k-emu`/`nix run`: upstream reopens its kernel copy for writing, and a store bundle is 0444, so the wrapper stages a writable copy of `Resources` in `~/Library/Caches/cdj3k-emu` and sets `CDJ3K_RESOURCES`. Darwin only. |
-| `muse-code` | `muse`           | Meta Muse Code CLI. Unfree native binary.  |
-| `oh-my-pi`  | `omp`            | OMP coding agent. MIT. Notarized upstream macOS binary; the source build needs bun2nix and a pinned Rust toolchain. Darwin arm64 only. |
-| `rekordbox` | `rekordbox`      | Pioneer DJ rekordbox. Unfree. Official pkg payload; only the .app is kept, so the bundle's updater cannot replace it. Darwin only. |
-| `rbxport`   | `rbxport`        | Rekordbox-compatible DJ library manager with USB export and PRO DJ LINK. GPL-2.0-or-later. Official notarized dmg. The built-in updater cannot replace a Nix store bundle: turn off Download updates in Preferences and update through Nix. Darwin only. |
-| `sogen`     | `analyzer`       | Windows and Linux userspace emulator with GDB support. GPL-2.0-only. |
-| `steam`     | `steam`          | Steam client for macOS, pre-patched for NotProton. Unfree bootstrap dmg; x86_64 binary (Rosetta on Apple Silicon), self-updates on first launch. Darwin only. |
-| `xirp`      | `xirp`           | Spotify AI coding agent with Portal. Unfree Darwin dmg. |
+| Attribute   | Program     | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `airjack`   | `airjack`   | macOS Wi-Fi security testing: scan, capture WPA/WPA2 handshakes, crack with hashcat. MIT. Darwin only. Bundles AirSnare and hcxtools; zizzania remains an optional external backend.                                                                                                                                                                                                                                                                                                                                  |
+| `airsnare`  | `airsnare`  | WPA handshake capture backend with deauthentication. MIT. Darwin only.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `buzz`      | `buzz`      | Offline audio transcription with Whisper. MIT. Upstream macOS dmg (APFS, unpacked with 7zz); source build needs Python packages missing from nixpkgs. Darwin only.                                                                                                                                                                                                                                                                                                                                                    |
+| `cdj3k-emu` | `cdj3k-emu` | Pioneer CDJ-3000/3000X/1500X emulator: stock firmware in QEMU with emulated controls, USB and Pro DJ Link. MIT/Apache-2.0. Universal notarized dmg; needs your own firmware `.UPD` and key. The built-in updater cannot replace a Nix store bundle: update through Nix. Run it through `cdj3k-emu`/`nix run`: upstream reopens its kernel copy for writing, and a store bundle is 0444, so the wrapper stages a writable copy of `Resources` in `~/Library/Caches/cdj3k-emu` and sets `CDJ3K_RESOURCES`. Darwin only. |
+| `muse-code` | `muse`      | Meta Muse Code CLI. Unfree native binary.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `oh-my-pi`  | `omp`       | OMP coding agent. MIT. Notarized upstream macOS binary; the source build needs bun2nix and a pinned Rust toolchain. Darwin arm64 only.                                                                                                                                                                                                                                                                                                                                                                                |
+| `rekordbox` | `rekordbox` | Pioneer DJ rekordbox. Unfree. Official pkg payload; only the .app is kept, so the bundle's updater cannot replace it. Darwin only.                                                                                                                                                                                                                                                                                                                                                                                    |
+| `rbxport`   | `rbxport`   | Rekordbox-compatible DJ library manager with USB export and PRO DJ LINK. GPL-2.0-or-later. Official notarized dmg. The built-in updater cannot replace a Nix store bundle: turn off Download updates in Preferences and update through Nix. Darwin only.                                                                                                                                                                                                                                                              |
+| `sogen`     | `analyzer`  | Windows and Linux userspace emulator with GDB support. GPL-2.0-only.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `steam`     | `steam`     | Steam client for macOS, pre-patched for NotProton. Unfree bootstrap dmg; x86_64 binary (Rosetta on Apple Silicon), self-updates on first launch. Darwin only.                                                                                                                                                                                                                                                                                                                                                         |
+| `xirp`      | `xirp`      | Spotify AI coding agent with Portal. Unfree Darwin dmg.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 UTM is nixpkgs 5.0.8, so this overlay no longer replaces it.
 
@@ -117,52 +117,16 @@ inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.muse-code
 # or .oh-my-pi / .rbxport / .steam / .xirp
 ```
 
-## devenv
+## Development
 
-Add the input (this writes the url and the nixpkgs follow):
+This repo uses the flake directly. `nix develop` gives `git`, `gh`,
+`curl`, `nix`, `treefmt` (`nixfmt` + `prettier`), and the lint tools. `nix fmt`
+formats Nix, Markdown, YAML, and JSON; `flake.lock` is excluded.
 
-```
-devenv inputs add fleiks github:hcbt/fleiks --follows nixpkgs
-```
+## Checks
 
-Then set the overlay and allow unfree in `devenv.yaml`. `overlays: [default]`
-is not written by `inputs add`; add it by hand.
-
-```yaml
-nixpkgs:
-  allow_unfree: true
-
-inputs:
-  fleiks:
-    url: github:hcbt/fleiks
-    inputs:
-      nixpkgs:
-        follows: nixpkgs
-    overlays:
-      - default
-```
-
-```nix
-{ pkgs, ... }:
-{
-  packages = [
-    pkgs.muse-code
-    pkgs.oh-my-pi
-    pkgs.rbxport
-    pkgs.steam
-    pkgs.xirp
-]
-```
-
-Without the yaml overlay, pull the package from the flake output:
-
-```nix
-{ pkgs, inputs, ... }:
-{
-  packages = [
-    inputs.fleiks.packages.${pkgs.stdenv.system}.muse-code
-    inputs.fleiks.packages.${pkgs.stdenv.system}.oh-my-pi
-    inputs.fleiks.packages.${pkgs.stdenv.system}.steam
-    inputs.fleiks.packages.${pkgs.stdenv.system}.xirp
-}
-```
+`nix flake check` runs `treefmt` and `pre-commit` on the systems the flake
+supports. `treefmt` checks formatting; `pre-commit` runs `statix`, `deadnix`,
+`actionlint`, `yamllint`, `markdownlint-cli2`, and `typos`. GitHub Actions runs
+the same check on `ubuntu-latest` and evaluates every supported system with
+`--all-systems --no-build`.
