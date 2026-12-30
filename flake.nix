@@ -67,7 +67,6 @@
             rekordbox
             rbxport
             sogen
-            steam
             xirp
             ;
         }

@@ -16,7 +16,6 @@ nix run github:hcbt/fleiks#oh-my-pi -- --version
 nix run github:hcbt/fleiks#rekordbox
 nix run github:hcbt/fleiks#rbxport
 nix run github:hcbt/fleiks#sogen -- --help
-nix run github:hcbt/fleiks#steam
 nix run github:hcbt/fleiks#xirp
 ```
 
@@ -33,19 +32,9 @@ nix run github:hcbt/fleiks#xirp
 | `rekordbox` | `rekordbox` | Pioneer DJ rekordbox. Unfree. Official pkg payload; only the .app is kept, so the bundle's updater cannot replace it. Darwin only.                                                                                                                                                                                                                                                                                                                                                                                    |
 | `rbxport`   | `rbxport`   | Rekordbox-compatible DJ library manager with USB export and PRO DJ LINK. GPL-2.0-or-later. Official notarized dmg. The built-in updater cannot replace a Nix store bundle: turn off Download updates in Preferences and update through Nix. Darwin only.                                                                                                                                                                                                                                                              |
 | `sogen`     | `analyzer`  | Windows and Linux userspace emulator with GDB support. GPL-2.0-only.                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `steam`     | `steam`     | Steam client for macOS, pre-patched for NotProton. Unfree bootstrap dmg; x86_64 binary (Rosetta on Apple Silicon), self-updates on first launch. Darwin only.                                                                                                                                                                                                                                                                                                                                                         |
 | `xirp`      | `xirp`      | Spotify AI coding agent with Portal. Unfree Darwin dmg.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 UTM is nixpkgs 5.0.8, so this overlay no longer replaces it.
-
-The steam bundle is pre-patched for NotProton at build time (notproton.dylib
-is taken from the NotProton release zip and copied into Contents/MacOS;
-DYLD_INSERT_LIBRARIES is injected via `LSEnvironment`, ad-hoc re-signed).
-The insert path is pinned to `/Applications/Nix Apps/Steam.app`, where
-nix-darwin installs it and where NotProton looks for it; NotProton
-recognises the pre-patched state and never writes to the read-only bundle.
-Launching the store copy via `bin/steam` also works: the updater relocates
-to `~/Library/Application Support/Steam` instead of rewriting the bundle.
 
 Sogen is built from a pinned source commit with SDL3 and the Steam bridge enabled.
 Steamworks headers are pinned from Valve's Proton repository and the bridge is
@@ -105,10 +94,9 @@ Apply the overlay so the packages show up on `pkgs`. Unfree packages need
     pkgs.muse-code
     pkgs.oh-my-pi
     pkgs.rbxport
-    pkgs.steam
     pkgs.xirp
   ];
-  # home.packages = [ pkgs.muse-code pkgs.oh-my-pi pkgs.rbxport pkgs.steam pkgs.xirp ];
+  # home.packages = [ pkgs.muse-code pkgs.oh-my-pi pkgs.rbxport pkgs.xirp ];
 }
 ```
 
@@ -116,7 +104,7 @@ Without an overlay, take the flake package directly:
 
 ```nix
 inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.muse-code
-# or .oh-my-pi / .rbxport / .steam / .xirp
+# or .oh-my-pi / .rbxport / .xirp
 ```
 
 ## Development
