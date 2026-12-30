@@ -23,39 +23,62 @@
     }:
     let
       inherit (nixpkgs) lib;
+
+      # The source the hooks and checks run against. `self.outPath` is the
+      # flake's own tree, so `nix flake check` checks the files it evaluated.
+      src = self.outPath;
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      forAllSystems = lib.genAttrs systems;
 
-      treefmtConfig =
+      forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
+      treefmtFor =
         pkgs:
-        treefmt-nix.lib.evalModule pkgs {
+        (treefmt-nix.lib.evalModule pkgs {
           projectRootFile = "flake.nix";
           programs.nixfmt.enable = true;
           programs.prettier.enable = true;
           settings.formatter.prettier.excludes = [ "flake.lock" ];
-        };
-    in
-    {
-      overlays.default =
-        final: _prev:
-        lib.packagesFromDirectoryRecursive {
-          inherit (final) callPackage;
-          directory = ./pkgs;
+        }).config.build;
+
+      hooksFor =
+        pkgs:
+        git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
+          inherit src;
+          hooks = {
+            treefmt = {
+              enable = true;
+              packageOverrides.treefmt = (treefmtFor pkgs).wrapper;
+            };
+            statix.enable = true;
+            deadnix.enable = true;
+            actionlint.enable = true;
+            yamllint = {
+              enable = true;
+              settings.preset = "relaxed";
+            };
+            markdownlint-cli2 = {
+              enable = true;
+              settings.configuration.config.MD013 = false;
+            };
+            typos.enable = true;
+          };
         };
 
-      packages = forAllSystems (
+      pkgsFor =
         system:
-        let
-          pkgs = import nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-            overlays = [ self.overlays.default ];
-          };
-        in
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ self.overlays.default ];
+        };
+
+      packagesFor =
+        pkgs:
         lib.filterAttrs (_: package: lib.meta.availableOn pkgs.stdenv.hostPlatform package) {
           inherit (pkgs)
             airjack
@@ -69,67 +92,47 @@
             sogen
             xirp
             ;
-        }
+        };
+    in
+    {
+      overlays.default =
+        final: _prev:
+        lib.packagesFromDirectoryRecursive {
+          inherit (final) callPackage;
+          directory = ./pkgs;
+        };
+
+      formatter = forAllSystems (pkgs: (treefmtFor pkgs).wrapper);
+
+      packages = lib.genAttrs systems (system: packagesFor (pkgsFor system));
+
+      apps = lib.genAttrs systems (
+        system:
+        lib.mapAttrs (_: package: {
+          type = "app";
+          program = lib.getExe package;
+        }) (packagesFor (pkgsFor system))
       );
 
-      formatter = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        (treefmtConfig pkgs).config.build.wrapper
-      );
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          # Installs the hooks below into .git/hooks on `nix develop`, so the
+          # same hooks run locally and in `nix flake check`.
+          inherit (hooksFor pkgs) shellHook;
+          packages = [
+            pkgs.curl
+            pkgs.gh
+            pkgs.git
+            pkgs.nix
+            (treefmtFor pkgs).wrapper
+          ]
+          ++ (hooksFor pkgs).enabledPackages;
+        };
+      });
 
-      devShells = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        {
-          default = pkgs.mkShell {
-            nativeBuildInputs = [ (treefmtConfig pkgs).config.build.wrapper ];
-            buildInputs = with pkgs; [
-              actionlint
-              curl
-              deadnix
-              git
-              gh
-              markdownlint-cli2
-              nix
-              prek
-              statix
-              typos
-              yamllint
-            ];
-          };
-        }
-      );
-
-      checks = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        {
-          treefmt = (treefmtConfig pkgs).config.build.check self;
-          pre-commit = git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
-            src = ./.;
-            hooks = {
-              statix.enable = true;
-              deadnix.enable = true;
-              actionlint.enable = true;
-              yamllint = {
-                enable = true;
-                settings.preset = "relaxed";
-              };
-              markdownlint-cli2 = {
-                enable = true;
-                settings.configuration.config.MD013 = false;
-              };
-              typos.enable = true;
-            };
-          };
-        }
-      );
+      checks = forAllSystems (pkgs: {
+        treefmt = (treefmtFor pkgs).check self;
+        pre-commit = hooksFor pkgs;
+      });
     };
 }

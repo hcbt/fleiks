@@ -3,8 +3,8 @@
 [![ci](https://github.com/hcbt/fleiks/actions/workflows/ci.yml/badge.svg)](https://github.com/hcbt/fleiks/actions/workflows/ci.yml)
 
 Nix packages that are not in nixpkgs, or not the build we want. One directory per
-package under `pkgs/`. The flake exports `overlays.default` and
-`packages.<system>.<name>`.
+package under `pkgs/`. The flake exports `overlays.default`,
+`packages.<system>.<name>`, and `apps.<system>.<name>`.
 
 ```sh
 nix run github:hcbt/fleiks#airjack -- --help
@@ -109,14 +109,15 @@ inputs.fleiks.packages.${pkgs.stdenv.hostPlatform.system}.muse-code
 
 ## Development
 
-This repo uses the flake directly. `nix develop` gives `git`, `gh`,
-`curl`, `nix`, `treefmt` (`nixfmt` + `prettier`), and the lint tools. `nix fmt`
-formats Nix, Markdown, YAML, and JSON; `flake.lock` is excluded.
+This repo uses the flake directly. `nix develop` gives `git`, `gh`, `curl`,
+`nix`, and the tools from the git hooks, and installs the hooks into
+`.git/hooks`. `nix fmt` formats Nix, Markdown, YAML, and JSON; `flake.lock` is
+excluded.
 
 ## Checks
 
 `nix flake check` runs `treefmt` and `pre-commit` on the systems the flake
-supports. `treefmt` checks formatting; `pre-commit` runs `statix`, `deadnix`,
-`actionlint`, `yamllint`, `markdownlint-cli2`, and `typos`. GitHub Actions runs
-the same check on `ubuntu-latest` and evaluates every supported system with
-`--all-systems --no-build`.
+supports. `treefmt` checks formatting; `pre-commit` runs the `treefmt` hook,
+`statix`, `deadnix`, `actionlint`, `yamllint`, `markdownlint-cli2`, and `typos`.
+GitHub Actions runs the same check on `ubuntu-latest` and `macos-latest` and
+evaluates every supported system with `--all-systems --no-build`.
